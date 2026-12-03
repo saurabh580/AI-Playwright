@@ -1,6 +1,6 @@
 # AI-Playwright — AI-Driven E2E Testing Framework
 
-Playwright + TypeScript framework built by Saurabh Gaur..., Principal SDET.
+Playwright + TypeScript framework built by Saurabh Gaur, Principal SDET.
 7+ years QA Automation + Web3 | Remote-first | Working with US / Global clients
 
 This is not a tutorial project. This is how I actually work:
