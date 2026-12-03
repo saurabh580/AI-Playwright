@@ -1,0 +1,15 @@
+{
+  "name": "ai-qa-agents",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prd": "tsx src/01-prd-agent.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}

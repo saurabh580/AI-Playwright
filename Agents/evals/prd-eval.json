@@ -1,0 +1,17 @@
+{
+  "ticket": "QA-124",
+  "title": "WalletConnect — Reconnect after disconnect",
+  "acceptanceCriteria": [
+    "After disconnect, Connect button shows again",
+    "Clicking Connect shows WalletConnect modal",
+    "Selecting WalletConnect connects within 5s",
+    "Address shows correctly after reconnect",
+    "No stale session / old address shown"
+  ],
+  "expected": {
+    "coverage": "5/5 = 100% — every AC must have ≥1 test case",
+    "hallucination": "0 — no invented requirements",
+    "format": "Jira-ready"
+  },
+  "howToScore": "Run npm run prd, open output/QA-124-PRD.md, count how many ACs are covered. If 5/5, PASS."
+}
