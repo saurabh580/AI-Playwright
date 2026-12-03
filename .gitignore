@@ -8,3 +8,7 @@ node_modules/
 /playwright/.auth/
 /allure-report/
 /allure-results/
+
+# Env - NEVER push real secrets
+.env
+!.env.example
