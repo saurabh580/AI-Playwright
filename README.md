@@ -14,7 +14,7 @@ Jira Ticket → PRD → Test Cases → Automation → CI Report → Deploy → P
 - Self-healing locators & AI resilience patterns
 
 **2. Test Coverage**
-- UI: Login, Search, Add to Cart, E2E Checkout (`@smoke @regression @e2e`)
+- UI: Login, Search, Add to Cart (`@smoke @regression @e2e`)
 - API: `api-products.spec.ts` — Products, Brands, Search APIs
 - Web3: `web3-wallet-mock.spec.ts` — WalletConnect / MetaMask mocked flows
 - Visual: Screenshot comparison baselines
