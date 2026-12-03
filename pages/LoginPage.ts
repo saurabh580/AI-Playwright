@@ -1,37 +1,34 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class LoginPage {
-  readonly page: Page;
-  readonly username: Locator;
-  readonly password: Locator;
-  readonly submit: Locator;
-  readonly error: Locator;
-  readonly successHeader: Locator;
+export class LoginPage extends BasePage {
+  readonly usernameInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginBtn: Locator;
+  readonly errorMsg: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.username = page.locator('input#username');
-    this.password = page.locator('input#password');
-    this.submit = page.locator('button#submit');
-    this.error = page.locator('#error');
-    this.successHeader = page.locator('h1');
+    super(page);
+    this.usernameInput = page.locator('[data-test="username"]');
+    this.passwordInput = page.locator('[data-test="password"]');
+    this.loginBtn = page.locator('[data-test="login-button"]');
+    this.errorMsg = page.locator('[data-test="error"]');
   }
 
-  async goto() {
-    await this.page.goto('https://practicetestautomation.com/practice-test-login/');
-  }
+  async goto() { await super.goto('https://www.saucedemo.com/'); }
 
   async login(username: string, password: string) {
-    await this.username.fill(username);
-    await this.password.fill(password);
-    await this.submit.click();
+    await this.usernameInput.fill(username);
+    await this.passwordInput.fill(password);
+    await this.loginBtn.click();
   }
 
-  async assertLoginSuccess() {
-    await expect(this.successHeader).toContainText('Logged In Successfully');
+  async assertOnInventory() {
+    await expect(this.page).toHaveURL(/.*inventory.html/);
+    await expect(this.page.locator('.inventory_list')).toBeVisible();
   }
 
-  async assertLoginFailed() {
-    await expect(this.error).toBeVisible();
+  async assertErrorContains(text: string) {
+    await expect(this.errorMsg).toContainText(text);
   }
 }

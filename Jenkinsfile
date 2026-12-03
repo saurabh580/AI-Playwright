@@ -3,7 +3,10 @@ pipeline {
     tools { nodejs 'Node-20' }
     triggers { cron('H 9 * * 1') } // Monday 9AM weekly
     options { timestamps() }
-    environment { CI = 'true' }
+    environment {
+        CI = 'true'
+        BASE_URL = 'https://www.saucedemo.com'
+           }
     stages {
         stage('Clean') {
             steps { sh 'rm -rf playwright-report test-results allure-results' }

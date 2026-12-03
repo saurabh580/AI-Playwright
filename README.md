@@ -1,6 +1,6 @@
 # AI-Playwright — AI-Driven E2E Testing Framework
 
-Playwright + TypeScript framework built by Saurabh Gaur, Principal SDET.
+Playwright + TypeScript framework built by Saurabh Gaur..., Principal SDET.
 7+ years QA Automation + Web3 | Remote-first | Working with US / Global clients
 
 This is not a tutorial project. This is how I actually work:
@@ -9,49 +9,53 @@ Jira Ticket → PRD → Test Cases → Automation → CI Report → Deploy → P
 ## What This Proves
 
 **1. Framework Design**
-- Page Object Model (POM) — `pages/LoginPage.ts`
-- Fixtures, data-driven tests, reusable helpers
-- Self-healing locators & AI resilience patterns
+- Page Object Model (POM) — `pages/LoginPage.ts`, `InventoryPage.ts`, `CartPage.ts`, `CheckoutPage.ts`
+- BasePage, Fixtures, Data-Driven tests
 
-**2. Test Coverage**
-- UI: Login, Search, Add to Cart (`@smoke @regression @e2e`)
-- API: `api-products.spec.ts` — Products, Brands, Search APIs
-- Web3: `web3-wallet-mock.spec.ts` — WalletConnect / MetaMask mocked flows
-- Visual: Screenshot comparison baselines
-- Accessibility: Alt text, labels, ARIA checks
-- Performance: Page load time assertions
+**2. Test Coverage — 12 Specs, 34 Tests, 1 App**
+- Primary App: SauceDemo (E2E) — Login → Inventory → Cart → Checkout → Finish
+- API: JSONPlaceholder — GET/POST, 404, data validation
+- Web3: Simulated dApp UI — Connect, Sign, Disconnect during pending tx
+- Visual, Accessibility, Performance, AI Workflow coverage
 
 **3. AI-Driven Workflow**
-- Agent picks up ticket moved to QA in Jira
-- Agent drafts PRD + test cases mapped to ticket
-- Agent + I generate Playwright scripts from those cases
-- I review locators, fix flaky logic, own final code
-- CI runs → 【entity-Allure¦canonical_name=Allure】 report becomes release gate
-- Same suite re-runs post-deploy for verification
-
-AI drafts. I own quality.
+- Jira Ticket → PRD → Test Cases → Playwright → CI Report → Deploy → Post-Deploy Verify
+- AI drafts. I own quality.
 
 **4. CI/CD**
-- Jenkinsfile — declarative pipeline
-- Parallel execution, retries, artifact archiving
-- JUnit + HTML + 【entity-Allure¦canonical_name=Allure】 reporting
-- 【entity-GitHub¦canonical_name=GitHub】 Webhook auto-trigger on push
-- Trace on retry, Screenshot + Video on failure
+- Jenkinsfile — Clean → Install → Test (Chromium, 2 workers local / 4 CI) → JUnit + 【entity-Allure¦canonical_name=Allure】
+- Trace on-first-retry, Screenshot + Video on failure
 
 ## Project Structure
 
 AI-Playwright/
 ├── pages/
-│   └── LoginPage.ts
+│   ├── BasePage.ts
+│   ├── LoginPage.ts
+│   ├── InventoryPage.ts
+│   ├── CartPage.ts
+│   └── CheckoutPage.ts
+├── fixtures/
+│   ├── users.ts
+│   └── test-data.ts
 ├── tests/
-│   ├── login-success.spec.ts
-│   ├── search-tshirts.spec.ts
-│   ├── add-to-cart.spec.ts
-│   ├── e2e-checkout.spec.ts
-│   ├── api-products.spec.ts
-│   ├── ai-visual-accessibility.spec.ts
-│   └── web3-wallet-mock.spec.ts  # NEW - Web3 wallet flows
-├── testcontexts/
+│   ├── 01-login.spec.ts
+│   ├── 02-inventory.spec.ts
+│   ├── 03-cart.spec.ts
+│   ├── 04-checkout-e2e.spec.ts
+│   ├── 05-checkout-negative.spec.ts
+│   ├── 06-api.spec.ts
+│   ├── 07-data-driven.spec.ts
+│   ├── 08-visual.spec.ts
+│   ├── 09-accessibility.spec.ts
+│   ├── 10-performance.spec.ts
+│   ├── 11-web3-wallet.spec.ts
+│   └── 12-ai-workflow.spec.ts
+├── agents/
+│   ├── ARCHITECTURE.md
+│   ├── prompts/
+│   ├── src/01-prd-agent.ts
+│   └── evals/prd-eval.json
 ├── playwright.config.ts
 ├── Jenkinsfile
 └── .env.example
@@ -63,10 +67,18 @@ npx playwright install --with-deps chromium
 npx playwright test --project=chromium
 npx playwright show-report
 
+## Test Data & Parallel
+
+- Data-driven: All users + checkout data in `fixtures/`, no hardcoding in tests
+- Parallel: `workers: 2 local / 4 CI`, `fullyParallel: true` — 34 tests in 21.9s
+- See `docs/parallel-proof.md` for full proof
+
 ## Reporting
+![CI Green - 34 tests passed](docs/ci-green.png)
+> Real run: 34 tests passed in 21.9s — SauceDemo + API + Web3
 
 HTML: npx playwright show-report
-【entity-Allure¦canonical_name=Allure】: 【entity-allure¦canonical_name=Allure】 serve 【entity-allure¦canonical_name=Allure】-results
+Allure: npx allure serve allure-results
 JUnit: test-results/junit-results.xml
 
 ## Author
