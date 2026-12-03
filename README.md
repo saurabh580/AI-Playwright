@@ -25,7 +25,7 @@ Jira Ticket → PRD → Test Cases → Automation → CI Report → Deploy → P
 **4. CI/CD**
 - ![Jenkins Green - Build #13, 34 tests passed](docs/jenkins-green.png)
 - > Real Jenkins run: Build #13 — 34 passed, 0 failed — SauceDemo + API + Web3
-  ![【entity-Allure¦canonical_name=Allure】 Report - 34 passed](docs/allure-report.png)
+- ![【entity-Allure¦canonical_name=Allure】 Report - 34 passed](docs/allure-report.png)
 - Jenkinsfile — Clean → Install → Test (Chromium, 2 workers local / 4 CI) → JUnit + Allure
 - Allure Report is generated in Jenkins every build — see Build #13 → Allure Report
 
